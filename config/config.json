@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "news-box-car-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/newsBoxCar/NewsBoxCarWebPart.js",
+          "manifest": "./src/webparts/newsBoxCar/NewsBoxCarWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "NewsBoxCarWebPartStrings": "lib/webparts/newsBoxCar/loc/{locale}.js"
+  }
+}

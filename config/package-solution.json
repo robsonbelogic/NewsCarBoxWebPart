@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "news-car-box-web-part-client-side-solution",
+    "id": "45f784a1-7847-4fab-b0c9-d34a7d879796",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "news-car-box-web-part description"
+      },
+      "longDescription": {
+        "default": "news-car-box-web-part description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "news-car-box-web-part Feature",
+        "description": "The feature that activates elements of the news-car-box-web-part solution.",
+        "id": "63f4662d-dfc1-4825-94db-9b29f8fac819",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/news-car-box-web-part.sppkg"
+  }
+}

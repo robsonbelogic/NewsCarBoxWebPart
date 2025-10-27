@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.21.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "news-car-box-web-part",
+    "libraryId": "45f784a1-7847-4fab-b0c9-d34a7d879796",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "news-car-box-web-part",
+    "solutionShortDescription": "news-car-box-web-part description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
