@@ -1,20 +1,20 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./NewsBoxCar.module.scss";
-import img1 from "../assets/imgs/slide1.jpg";
+import img1 from "../assets/imgs/slide1.png";
 import img2 from "../assets/imgs/slide2.jpg";
-import img3 from "../assets/imgs/slide3.jpg";
 
 const NewsBoxCar: React.FC = () => {
   console.log(img1);
-  const [images] = useState<string[]>([img1, img2, img3]);
+  const [images] = useState<string[]>([img1, img2]);
   const [index, setIndex] = useState<number>(0);
   const [autoPlay, setAutoPlay] = useState<boolean>(true);
-  const [intervalMs, setIntervalMs] = useState<number>(4000);
+  const [intervalMs, setIntervalMs] = useState<number>(10000);
   const [showDots, setShowDots] = useState<boolean>(true);
   const [pauseOnHover] = useState<boolean>(true);
 
   const timerRef = useRef<number | null>(null);
   const isHoveringRef = useRef<boolean>(false);
+  const isVisible = process.env.NODE_ENV === "development";
 
   // autoplay com limpeza correta
   useEffect(() => {
@@ -29,7 +29,7 @@ const NewsBoxCar: React.FC = () => {
       if (!isHoveringRef.current) {
         setIndex((i) => (i + 1) % images.length);
       }
-    }, Math.max(1000, intervalMs));
+    }, Math.max(2000, intervalMs));
 
     return () => {
       if (timerRef.current) {
@@ -139,35 +139,37 @@ const NewsBoxCar: React.FC = () => {
       )}
 
       {/* mini painel opcional para demonstrar alteração via useState */}
-      <div className={styles.devPanel} aria-hidden="true">
-        <label>
-          <input
-            type="checkbox"
-            checked={autoPlay}
-            onChange={(e) => setAutoPlay(e.target.checked)}
-          />
-          autoplay
-        </label>
-        <label>
-          intervalo:
-          <input
-            type="number"
-            min={1000}
-            step={500}
-            value={intervalMs}
-            onChange={(e) => setIntervalMs(Number(e.target.value || 4000))}
-          />
-          ms
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={showDots}
-            onChange={(e) => setShowDots(e.target.checked)}
-          />
-          dots
-        </label>
-      </div>
+      {isVisible && (
+        <div className={styles.devPanel} aria-hidden="true">
+          <label>
+            <input
+              type="checkbox"
+              checked={autoPlay}
+              onChange={(e) => setAutoPlay(e.target.checked)}
+            />
+            autoplay
+          </label>
+          <label>
+            intervalo:
+            <input
+              type="number"
+              min={1000}
+              step={500}
+              value={intervalMs}
+              onChange={(e) => setIntervalMs(Number(e.target.value || 10000))}
+            />
+            ms
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={showDots}
+              onChange={(e) => setShowDots(e.target.checked)}
+            />
+            dots
+          </label>
+        </div>
+      )}
     </div>
   );
 };
